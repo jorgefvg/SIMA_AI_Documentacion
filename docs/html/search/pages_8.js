@@ -1,0 +1,4 @@
+var searchData=
+[
+  ['termico_20adaptativo_0',['Modelo de IA confort termico adaptativo',['../md_docs_2mainpage.html',1,'']]]
+];

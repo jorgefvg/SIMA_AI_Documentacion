@@ -1,0 +1,32 @@
+@startuml flujo_confort.png
+skinparam ActivityBackgroundColor #FEFECE
+skinparam ActivityBorderColor #A80036
+skinparam ArrowColor #333333
+
+title Flujo de trabajo del modelo de IA
+
+start
+
+partition "Preparación de Datos" {
+    :Base de Datos ASHRAE DB II;
+    :Descarga de datos;
+    :Construcción del dataset\n(filtrado + regresión térmica);
+    :Dataset final (CSV);
+}
+
+partition "Pipeline de ML" {
+    :Carga de datos;
+    :Preprocesamiento\n(codificación + variables);
+    :División de datos\n(entrenamiento / prueba);
+    :Entrenamiento del modelo\n(Random Forest);
+    :Evaluación del modelo\n(RMSE, R²);
+}
+
+partition "Despliegue Embebido" {
+    :Exportación a ONNX;
+    :Implementación embebida (STM32);
+    :Predicción en tiempo real\n(temperatura de confort);
+}
+
+stop
+@enduml
